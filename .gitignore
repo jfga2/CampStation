@@ -1,0 +1,24 @@
+# ===== Alcance: repositorio solo de código =====
+/memoria/
+/memory/
+/.claude/
+/.vscode/
+
+# ===== Backend: Java / Maven =====
+campings-api/target/
+campings-api/uploads/
+
+# ===== Frontend: Node / Vite =====
+campings-frontend/node_modules/
+campings-frontend/dist/
+campings-frontend/.vite/
+
+# ===== IDEs / SO =====
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ===== Entorno / secretos locales =====
+.env
+.env.*

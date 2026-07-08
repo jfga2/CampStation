@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+
+/* ------------------------------------------------------------------ *
+ * CampStation design tokens (Tailwind v4 @theme).
+ * Solo AÑADIMOS tokens; los colores por defecto de Tailwind siguen
+ * disponibles para las páginas aún no rediseñadas.
+ * ------------------------------------------------------------------ */
+@theme {
+  /* Tipografía: display con carácter para titulares, sans afinada para texto. */
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque",
+    ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* Neutros CÁLIDOS (arena) en lugar del gris azulado frío por defecto. */
+  --color-sand-50: #faf9f7;
+  --color-sand-100: #f3f1ec;
+  --color-sand-200: #e8e3d9;
+  --color-sand-300: #d8d1c2;
+  --color-sand-400: #b5ab97;
+  --color-sand-500: #918872;
+  --color-sand-600: #6f6757;
+  --color-sand-700: #554f43;
+  --color-sand-800: #39342c;
+  --color-sand-900: #211e18;
+
+  /* Color de marca (azul principal) y acento (coral del logo). */
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #d9e6ff;
+  --color-brand-200: #bcd3ff;
+  --color-brand-400: #5b8def;
+  --color-brand-500: #2f6fe0;
+  --color-brand-600: #1d57c4;
+  --color-brand-700: #18459c;
+  --color-brand-800: #16387b;
+  --color-accent-400: #ff7a5c;
+  --color-accent-500: #f25c3c;
+  --color-accent-600: #d8421f;
+
+  /* Escala de radios DELIBERADA (jerarquía, no todo rounded-2xl). */
+  --radius-card: 0.75rem;   /* tarjetas */
+  --radius-control: 0.5rem; /* botones / inputs */
+
+  /* Sombras suaves y neutras (sin "glow" de color). */
+  --shadow-card: 0 1px 2px rgb(33 30 24 / 0.04), 0 4px 12px rgb(33 30 24 / 0.06);
+  --shadow-card-hover: 0 2px 4px rgb(33 30 24 / 0.06), 0 12px 28px rgb(33 30 24 / 0.10);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-sand-50);
+    color: var(--color-sand-800);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Los titulares usan la display por defecto: identidad sin tocar cada h1. */
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.018em;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-600);
+    color: white;
+  }
+
+  /* Respetar a quien reduce el movimiento. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Skeleton de carga con shimmer cálido. */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-sand-200);
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 255 255 / 0.55),
+      transparent
+    );
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  }
+  @keyframes skeleton-shimmer {
+    100% { transform: translateX(100%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton::after { animation: none; }
+  }
+}
